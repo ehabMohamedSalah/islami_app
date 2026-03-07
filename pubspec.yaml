@@ -64,6 +64,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/introduction_screen/
+    - assets/files/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

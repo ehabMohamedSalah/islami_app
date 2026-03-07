@@ -19,7 +19,15 @@ fontSize: 12,
       ),
 
 
-    )
+    ),
+
+    appBarTheme: AppBarTheme(
+      centerTitle: true,
+      backgroundColor: AppColor.blackColor,
+      iconTheme: IconThemeData(
+        color: AppColor.goldColor,
+      ),
+    ),
   );
 
 
