@@ -6,9 +6,14 @@ import 'package:islami_app/utils/app_colors.dart';
 import 'package:islami_app/utils/app_routes.dart';
 import 'package:islami_app/utils/app_style.dart';
 
-class QuranTab extends StatelessWidget {
-  const QuranTab({super.key});
+class QuranTab extends StatefulWidget {
 
+  @override
+  State<QuranTab> createState() => _QuranTabState();
+}
+List<int>surasFilter=List.generate(113,  (index) => index,);
+
+class _QuranTabState extends State<QuranTab> {
   @override
   Widget build(BuildContext context) {
     var height=MediaQuery.of(context).size.height;
@@ -18,7 +23,11 @@ class QuranTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          QuranTextFormField(),
+          QuranTextFormField(
+            onChanged: (String suraName) {
+              suraSearch(suraName);
+            },
+          ),
           SizedBox(height: height*0.02,),
           Text("Most Recently",style: AppTextStyle.whiteBold16,),
           SizedBox(height: height*0.01,),
@@ -73,10 +82,10 @@ class QuranTab extends StatelessWidget {
               itemBuilder:  (context, index) {
                 return InkWell(
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.suraDetails,arguments: index);
+                    Navigator.pushNamed(context, AppRoutes.suraDetails,arguments: surasFilter[index]);
                   },
                   child: SuraItem(
-                    index: index,
+                    index: surasFilter[index],
                   ),
                 );
               },
@@ -85,7 +94,7 @@ class QuranTab extends StatelessWidget {
                 indent: 16,
                 endIndent: 16,
               ),
-              itemCount: SuraResourse.englishQuranSurahs.length,
+              itemCount: surasFilter.length,
             ),
           ),
 
@@ -96,4 +105,29 @@ class QuranTab extends StatelessWidget {
     );
   }
 
+  void suraSearch(String suraName) {
+    List<int>indexx=[];
+
+    //search in arabicList
+    for(int i=0;i<SuraResourse.arabicAuranSuras.length;i++){
+      if(SuraResourse.arabicAuranSuras[i].toLowerCase().contains(suraName.toLowerCase())){
+        indexx.add(i);
+        print(SuraResourse.arabicAuranSuras[i].contains(suraName));
+      }
+    }
+
+    //search in englishList
+    for(int i=0;i<SuraResourse.englishQuranSurahs.length;i++){
+      if(SuraResourse.englishQuranSurahs[i].toLowerCase().contains(suraName.toLowerCase())){
+        indexx.add(i);
+        print(SuraResourse.englishQuranSurahs[i].contains(suraName));
+
+      }
+    }
+
+    surasFilter=indexx;
+    setState(() {
+
+    });
+  }
 }

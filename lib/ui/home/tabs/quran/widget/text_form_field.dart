@@ -4,15 +4,24 @@ import 'package:islami_app/utils/app_style.dart';
 import '../../../../../utils/app_colors.dart';
 
 class QuranTextFormField extends StatelessWidget {
-  const QuranTextFormField({super.key});
-
+  void Function(String)? onChanged;
+  QuranTextFormField({this.onChanged});
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      style: AppTextStyle.whiteBold16,
+      cursorColor: AppColor.goldColor,
+      mouseCursor: MouseCursor.uncontrolled,
+
+
+      onChanged: onChanged,
       decoration: InputDecoration(
+        focusColor: AppColor.whiteColor,
+
 
         hintStyle: AppTextStyle.whiteBold16,
         hintText: "Sura Name",
+
 
         prefixIcon: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -27,7 +36,9 @@ class QuranTextFormField extends StatelessWidget {
 
         border: outLineBorder(),
         enabledBorder: outLineBorder(),
-        focusedBorder: outLineBorder(),
+        focusedBorder: outLineBorder(
+
+        ),
       ),
     );
 
@@ -42,6 +53,7 @@ OutlineInputBorder? outLineBorder() {
       style: BorderStyle.solid,
       color: AppColor.goldColor,
       width: 1,
+
     ),
   );
 }
